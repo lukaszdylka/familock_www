@@ -22,8 +22,10 @@ const drawerFaces={
  9:[125.5,60.5,2],10:[124.7,52.5,2],13:[124.7,54,2.6],14:[124.5,42.1,2.9]
 };
 const drawerOrder=[1,6,3,10,5,2,13,8,9,14,7,4,3,10,1,6,13,8,5,2,7,4,9,14];
+// Stała kolejność wizualna szuflad; zawartość, daty i postęp pozostają przypisane do numeru dnia.
+const dayOrder=[17,3,14,9,6,22,1,19,12,8,24,4,20,15,10,23,2,18,5,13,16,7,21,11];
 function build(){
- grid.innerHTML='';for(let i=0;i<24;i++){const d=i+1,n=drawerOrder[i],[px,py,rotation]=drawerFaces[n],li=document.createElement('li');li.className='slot';li.dataset.day=d;
+ grid.innerHTML='';for(let i=0;i<dayOrder.length;i++){const d=dayOrder[i],n=drawerOrder[i],[px,py,rotation]=drawerFaces[n],li=document.createElement('li');li.className='slot';li.dataset.day=d;
  const b=document.createElement('button');b.type='button';b.className='front';b.style.setProperty('--nx','50%');b.style.setProperty('--ny',(33/126*100)+'%');b.style.setProperty('--b',(1.04+(i%3)*.012).toFixed(2));
  const asset='assets/drawers/f'+String(n).padStart(2,'0')+'.webp';
  b.innerHTML='<svg class="face" viewBox="0 0 220 126" preserveAspectRatio="none" aria-hidden="true" focusable="false"><image href="'+asset+'" x="0" y="0" width="249" height="171" preserveAspectRatio="none" transform="translate(110 33) rotate('+rotation+') translate('+(-px)+' '+(-py)+')"/></svg><span class="num">'+d+'</span><span class="seal" aria-hidden="true">✓</span>';b.onclick=()=>openDay(d,li,b);li.append(b);grid.append(li)}
