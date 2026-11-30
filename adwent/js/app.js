@@ -79,5 +79,24 @@ function entryForm(d,c,root){
 }
 function linkPlain(href,txt){const a=el('a','',txt);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});dlg.addEventListener('close',()=>{body.replaceChildren();last?.focus()});
-count=nowDay();build();setInterval(()=>{const v=nowDay();if(v!==count){count=v;paint()}},30000);
+count=nowDay();build();
+if(window.AdwentTransfer){
+ const merge=window.AdwentTransfer.merge;
+ function currentProgress(){
+  try{return merge(opened,JSON.parse(localStorage.getItem(key)||'{}')||{})}catch{return merge(opened,{})}
+ }
+ window.AdwentTransfer.init({
+  year:cfg.year,demo,
+  getProgress:()=>{const p=currentProgress(),today=nowDay();for(let d=today+1;d<=24;d++)delete p[d];return p},
+  applyProgress:incoming=>{
+   const today=nowDay();
+   if(Object.keys(incoming).some(d=>Number(d)>today))throw Error('Kod zawiera postęp z przyszłych dni. Sprawdź datę na obu urządzeniach.');
+   const merged=merge(currentProgress(),incoming);
+   try{localStorage.setItem(key,JSON.stringify(merged))}catch{throw Error('Nie można zapisać postępu na tym urządzeniu. Sprawdź ustawienia pamięci przeglądarki.')}
+   opened=merged;count=today;paint();
+   return {opened:days.reduce((a,_,i)=>a+(opened[i+1]&&i+1<=count?1:0),0),letters:letters.filter(x=>done(x.day)&&x.day<=count).length};
+  }
+ });
+}
+setInterval(()=>{const v=nowDay();if(v!==count){count=v;paint()}},30000);
 })();
