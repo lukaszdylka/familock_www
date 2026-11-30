@@ -33,3 +33,6 @@ dialog{width:min(92vw,560px);max-width:none;max-height:90dvh;padding:0;overflow:
 .face{display:block;width:100%;height:100%;overflow:hidden;background:#332014 url(../assets/wood.webp) center/cover;pointer-events:none}
 .front::before{content:"";position:absolute;inset:0;border:1px solid #9a73494f;border-radius:inherit;box-shadow:inset 0 1px 1px #d5ac7222,inset 0 -2px 2px #0d0806a6;pointer-events:none;z-index:1}
 .num{z-index:2}.seal{z-index:3}
+
+/* Zadania językowe w szufladkach rabatowych. */
+.translation-word{margin:12px 0 14px;padding:14px 10px;text-align:center;background:#f5e8c9;color:#4a321e;border:1px solid #ae9265;border-radius:4px;font:700 clamp(1.45rem,5vw,2rem)/1.2 var(--ui);letter-spacing:.035em}

@@ -3,8 +3,10 @@ window.AdwentConfig = {
  zone: 'Europe/Warsaw',
  supabaseUrl: "https://xyivrakegwybwhmmcawq.supabase.co",
  supabaseKey: "sb_publishable_kMJZJydBcA2uDb8Gc9BzMg_lv2rkkAp",
- prizeEntriesEnabled: false,
- termsUrl: '', // uzupełnij dedykowany regulamin przed aktywacją nagród
+ translationEntriesEnabled: true,
+ translationTermsUrl: 'zasady-rabatow.html',
+ prizeEntriesEnabled: false, // pozostałe rodzaje zgłoszeń bez zadania
+ termsUrl: '',
  privacyUrl: 'https://familock.pl/polityka/',
  privacyVersion: 'adwent-2026-v1'
 };
