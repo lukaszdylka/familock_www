@@ -36,3 +36,17 @@ dialog{width:min(92vw,560px);max-width:none;max-height:90dvh;padding:0;overflow:
 
 /* Zadania językowe w szufladkach rabatowych. */
 .translation-word{margin:12px 0 14px;padding:14px 10px;text-align:center;background:#f5e8c9;color:#4a321e;border:1px solid #ae9265;border-radius:4px;font:700 clamp(1.45rem,5vw,2rem)/1.2 var(--ui);letter-spacing:.035em}
+
+/* Przenoszenie postępu pomiędzy urządzeniami. */
+.transfer-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto 0}
+.transfer-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 11px;background:#231a13;color:#cbb38e;border:1px solid #8d70486b;border-radius:4px;cursor:pointer;font:600 .75rem var(--ui)}
+.transfer-button svg{width:15px;height:15px;flex-shrink:0}
+.transfer-button:hover,.transfer-button:focus-visible{background:#3a2a1b;color:#f5e5c7;border-color:#bc9b65}
+.transfer-button:focus-visible{outline:2px solid #c9a76e;outline-offset:3px}
+.transfer-qr{width:min(100%,208px);aspect-ratio:1;margin:14px auto;background:#fff;border-radius:4px;overflow:hidden}
+.transfer-qr[hidden]{display:none}
+.transfer-qr svg{display:block;width:100%;height:100%}
+.transfer-paper input.transfer-code{font-family:ui-monospace,monospace;font-weight:700;font-size:clamp(.85rem,3.8vw,1.05rem);text-align:center;letter-spacing:.04em}
+.transfer-paper .transfer-hint{margin:14px 0 0}
+.transfer-paper .feedback:empty{display:none}
+.transfer-paper .success-banner{margin-bottom:16px}
