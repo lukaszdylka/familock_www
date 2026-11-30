@@ -580,6 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="#rezerwacja" class="btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Zarezerwuj termin</a>
     <a href="#pokoje" class="btn-outline">Odkryj pokoje <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
   </div>
+  <div id="familock-advent-link" hidden style="position:relative;margin-top:1.2rem"><a href="/adwent/" class="btn-outline" style="border-color:#a17d43;color:#e5c994">Adwent po familockowemu · <span id="familock-advent-link-day"></span></a></div>
   <div class="hero-stats" aria-hidden="true">
     <div class="stat"><div class="stat-num">90 MIN</div><div class="stat-label">Czas gry</div></div>
     <div class="stat"><div class="stat-num">2–5</div><div class="stat-label">Graczy standardowo</div></div>
@@ -1940,6 +1941,63 @@ document.addEventListener('keydown', function(e) {
 })();
 </script>
 <!-- /Tymczasowa zapowiedź Starzik Mieszkańcy -->
+
+
+<style>
+#familock-advent-dialog{position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid #a17d43;border-radius:8px;background:#15100d;color:#f0ecec;box-shadow:0 20px 80px #000b;text-align:center;z-index:10000}
+#familock-advent-dialog::backdrop{background:#000b}
+#familock-advent-dialog .advent-photo{display:block;width:100%;height:clamp(110px,25vh,190px);object-fit:cover}
+#familock-advent-dialog .advent-copy{padding:18px 22px 22px}
+#familock-advent-dialog h2{font:900 clamp(1.8rem,5vw,2.5rem)/1.05 var(--fd);margin:8px 0}
+#familock-advent-dialog .advent-date{color:#e5c994;font:700 1rem var(--fd);letter-spacing:.15em;text-transform:uppercase}
+#familock-advent-dialog .advent-close{position:absolute;right:9px;top:9px;width:36px;height:36px;border:1px solid #a17d43;border-radius:50%;background:#15100de8;color:white;font-size:25px;cursor:pointer}
+#familock-advent-dialog .advent-hide{display:block;margin:12px auto 0;background:none;border:0;color:#c8b9a5;text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer}
+#familock-advent-dialog .btn-primary{margin-top:14px}
+#familock-advent-link[hidden]{display:none!important}
+</style>
+<dialog id="familock-advent-dialog" aria-labelledby="familock-advent-title">
+<button type="button" class="advent-close" aria-label="Zamknij" autofocus>×</button>
+<img class="advent-photo" data-src="/adwent/assets/room.webp" alt="" />
+<div class="advent-copy">
+<p class="advent-date" id="familock-advent-date"></p>
+<h2 id="familock-advent-title">Adwent po familockowemu</h2>
+<p>24 szufladki. Historie, zagadki i niespodzianki. Otwórz dzisiejszą szufladkę!</p>
+<a class="btn-primary" href="/adwent/">Otwórz kalendarz adwentowy</a>
+<button type="button" class="advent-hide">Nie pokazuj ponownie dzisiaj</button>
+</div>
+</dialog>
+<script>
+(function(){
+ const dlg=document.getElementById('familock-advent-dialog'), link=document.getElementById('familock-advent-link');
+ const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'});
+ let current='',shown='',timer;
+ function date(){const p=Object.fromEntries(fmt.formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
+ function key(){return 'familock-advent-hidden-'+current;}
+ function hidden(){try{return localStorage.getItem(key())==='1';}catch(e){return false;}}
+ function dismiss(){try{localStorage.setItem(key(),'1');}catch(e){}if(dlg.open)dlg.close();}
+ function update(){
+ const d=date(), active=d>='2026-12-01'&&d<='2026-12-24';
+ if(d!==current){current=d;clearTimeout(timer);if(dlg.open)dlg.close();}
+ link.hidden=!active;
+ if(!active)return;
+ const label=Number(d.slice(-2))+' grudnia';
+ document.getElementById('familock-advent-date').textContent=label;
+ document.getElementById('familock-advent-link-day').textContent=label;
+ if(shown===d||hidden())return;
+ const cookies=document.getElementById('cookie-consent');
+ if(cookies&&!cookies.hidden&&getComputedStyle(cookies).display!=='none')return;
+ if(typeof dlg.showModal!=='function')return;
+ if(!dlg.open){const img=dlg.querySelector('img');if(!img.src)img.src=img.dataset.src;dlg.showModal();shown=d;}
+ }
+ dlg.querySelector('.advent-close').addEventListener('click',dismiss);
+ dlg.querySelector('.advent-hide').addEventListener('click',dismiss);
+ dlg.querySelector('a').addEventListener('click',dismiss);
+ dlg.addEventListener('cancel',function(e){e.preventDefault();dismiss();});
+ dlg.addEventListener('click',function(e){if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();}});
+ timer=setTimeout(update,1000);setInterval(update,1000);
+ document.addEventListener('visibilitychange',update);
+})();
+</script>
 
 </body>
 </html>
