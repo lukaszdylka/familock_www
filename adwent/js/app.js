@@ -11,7 +11,6 @@ const done=d=>opened[d]==='done';
 function save(){try{localStorage.setItem(key,JSON.stringify(opened))}catch{}}
 function warsawDate(){return Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:cfg.zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]))}
 function nowDay(){if(demo)return 24;const p=warsawDate();if(p.year<cfg.year||p.year===cfg.year&&p.month<12)return 0;if(p.year>cfg.year)return 24;return Math.min(p.day,24)}
-function dateText(){document.getElementById('date-status').textContent=demo?'PODGLĄD · Wszystkie szufladki dostępne':count===0?'Pierwsza szufladka otworzy się 1 grudnia o północy.':count===24?'Wszystkie 24 szufladki są już dostępne.':'Dziś otwiera się szufladka nr '+count+'.'}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200)}
 function state(d){return d>count?'locked':done(d)?'done':opened[d]==='opened'?'opened':'available'}
 // Wszystkie widoczne fronty mają jeden punkt odniesienia: środek metalowej tabliczki.
@@ -31,7 +30,7 @@ function build(){
  b.innerHTML='<svg class="face" viewBox="0 0 220 126" preserveAspectRatio="none" aria-hidden="true" focusable="false"><image href="'+asset+'" x="0" y="0" width="249" height="171" preserveAspectRatio="none" transform="translate(110 33) rotate('+rotation+') translate('+(-px)+' '+(-py)+')"/></svg><span class="num">'+d+'</span><span class="seal" aria-hidden="true">✓</span>';b.onclick=()=>openDay(d,li,b);li.append(b);grid.append(li)}
  paint();
 }
-function paint(){A('.slot',grid).forEach(li=>{const d=+li.dataset.day,s=state(d);li.dataset.state=s;li.dataset.today=String(d===count&&!demo);const b=li.querySelector('button');b.setAttribute('aria-label','Szufladka '+d+', '+label[s]);b.setAttribute('aria-disabled',String(s==='locked'))});progress();dateText()}
+function paint(){A('.slot',grid).forEach(li=>{const d=+li.dataset.day,s=state(d);li.dataset.state=s;const b=li.querySelector('button');b.setAttribute('aria-label','Szufladka '+d+', '+label[s]);b.setAttribute('aria-disabled',String(s==='locked'))});progress()}
 function A(q,n){return Array.from(n.querySelectorAll(q))}
 function progress(){const n=days.reduce((a,_,i)=>a+(opened[i+1]&&i+1<=count?1:0),0);document.getElementById('prog').textContent='Odkryto '+n+' z 24 szufladek';document.getElementById('meter').style.width=n/24*100+'%';const earned=letters.filter(x=>done(x.day)&&x.day<=count);document.getElementById('letters-count').textContent=earned.length+'/6 liter';const strip=document.getElementById('letter-strip');strip.innerHTML='';letters.forEach(({day,letter})=>{const c=document.createElement('div');const found=done(day)&&day<=count;c.className='letter-chip'+(found?' found':'');c.innerHTML='<small>'+day+' XII</small><span>'+(found?letter:'·')+'</span>';c.setAttribute('aria-label',found?'Litera '+letter+' z dnia '+day:'Nieodkryta litera z dnia '+day);strip.append(c)})}
 function mark(d,value){if(!done(d))opened[d]=value;save();paint()}
