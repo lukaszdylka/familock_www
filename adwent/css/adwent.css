@@ -50,3 +50,5 @@ dialog{width:min(92vw,560px);max-width:none;max-height:90dvh;padding:0;overflow:
 .transfer-paper .transfer-hint{margin:14px 0 0}
 .transfer-paper .feedback:empty{display:none}
 .transfer-paper .success-banner{margin-bottom:16px}
+
+.intro-hint{margin:10px auto 0;max-width:54ch;color:var(--ink);font-size:clamp(.95rem,3.6vw,1.05rem);line-height:1.35;font-weight:500}
