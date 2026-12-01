@@ -20,12 +20,23 @@ const drawerFaces={
  5:[126.2,58.8,1.4],6:[124.7,49.1,1.4],7:[123.5,44.1,1.4],8:[125,35,1.1],
  9:[125.5,60.5,2],10:[124.7,52.5,2],13:[124.7,54,2.6],14:[124.5,42.1,2.9]
 };
+// Optyczne środki wnętrza mosiężnych tabliczek, zmierzone na frontach 249 × 171.
+const drawerLabelCenters={
+ 1:[125.5,56.8,-.7],2:[128.5,52.2,-1.0],3:[126,46.2,-1.1],4:[127.6,41.5,-.9],
+ 5:[127.7,57.8,-1.4],6:[126.7,49,-1.5],7:[125.4,42.5,-1.5],8:[125.9,34.4,-1.2],
+ 9:[128.5,61.7,-2.0],10:[128,51.7,-2.1],13:[128.5,56.3,-2.6],14:[127.5,43.2,-2.9]
+};
+function labelPlacement(n){
+ const [px,py,rotation]=drawerFaces[n],[x,y,tilt]=drawerLabelCenters[n];
+ const a=rotation*Math.PI/180,dx=x-px,dy=y-py;
+ return [(110+dx*Math.cos(a)-dy*Math.sin(a))/220*100,(33+dx*Math.sin(a)+dy*Math.cos(a))/126*100,rotation+tilt];
+}
 const drawerOrder=[1,6,3,10,5,2,13,8,9,14,7,4,3,10,1,6,13,8,5,2,7,4,9,14];
 // Stała kolejność wizualna szuflad; zawartość, daty i postęp pozostają przypisane do numeru dnia.
 const dayOrder=[17,3,14,9,6,22,1,19,12,8,24,4,20,15,10,23,2,18,5,13,16,7,21,11];
 function build(){
  grid.innerHTML='';for(let i=0;i<dayOrder.length;i++){const d=dayOrder[i],n=drawerOrder[i],[px,py,rotation]=drawerFaces[n],li=document.createElement('li');li.className='slot';li.dataset.day=d;
- const b=document.createElement('button');b.type='button';b.className='front';b.style.setProperty('--nx','50%');b.style.setProperty('--ny',(33/126*100)+'%');b.style.setProperty('--b',(1.04+(i%3)*.012).toFixed(2));
+ const b=document.createElement('button');b.type='button';b.className='front';const [nx,ny,nr]=labelPlacement(n);b.style.setProperty('--nx',nx.toFixed(3)+'%');b.style.setProperty('--ny',ny.toFixed(3)+'%');b.style.setProperty('--nr',nr.toFixed(2)+'deg');b.style.setProperty('--b',(1.04+(i%3)*.012).toFixed(2));
  const asset='assets/drawers/f'+String(n).padStart(2,'0')+'.webp';
  b.innerHTML='<svg class="face" viewBox="0 0 220 126" preserveAspectRatio="none" aria-hidden="true" focusable="false"><image href="'+asset+'" x="0" y="0" width="249" height="171" preserveAspectRatio="none" transform="translate(110 33) rotate('+rotation+') translate('+(-px)+' '+(-py)+')"/></svg><span class="num">'+d+'</span><span class="seal" aria-hidden="true">✓</span>';b.onclick=()=>openDay(d,li,b);li.append(b);grid.append(li)}
  paint();
