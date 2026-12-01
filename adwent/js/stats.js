@@ -25,8 +25,14 @@
   }
   function device(){
     const ua=navigator.userAgent||'';
-    if(/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1))return 'tablet';
-    if(navigator.userAgentData?.mobile||/Mobile|iPhone|iPod|Android|Windows Phone/i.test(ua))return 'mobile';
+    if(/iPad|Tablet/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1))return 'tablet';
+    if(navigator.userAgentData?.mobile||/Mobile|iPhone|iPod|Windows Phone/i.test(ua))return 'mobile';
+    // Instagram's user agent can contain a second Android token AFTER Mobile.
+    // Test the whole string first; use coarse screen size for ambiguous Android devices.
+    if(/Android/i.test(ua)){
+      const narrow=Math.min(Number(window.screen?.width)||Infinity,Number(window.screen?.height)||Infinity)<600;
+      return narrow?'mobile':'tablet';
+    }
     return ua?'desktop':'other';
   }
   function send(event,day){
@@ -37,9 +43,27 @@
       fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',mode:'cors'}).catch(()=>{});
     }catch{}
   }
-  let viewed=false;
+  let viewed=false,waiting=false;
+  function view(){
+    if(viewed)return;
+    // Do not count links prerendered or opened in the background until visible.
+    if(document.prerendering||document.visibilityState==='hidden'){
+      if(!waiting){
+        waiting=true;
+        document.addEventListener('visibilitychange',view);
+        document.addEventListener('prerenderingchange',view);
+      }
+      return;
+    }
+    viewed=true;
+    if(waiting){
+      document.removeEventListener('visibilitychange',view);
+      document.removeEventListener('prerenderingchange',view);
+    }
+    send('view',0);
+  }
   window.AdwentStats={
-    view(){if(viewed)return;viewed=true;send('view',0);},
+    view,
     open(day){send('open',day);},
     solved(day){send('solved',day);}
   };
