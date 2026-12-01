@@ -35,11 +35,11 @@ function A(q,n){return Array.from(n.querySelectorAll(q))}
 function progress(){const n=days.reduce((a,_,i)=>a+(opened[i+1]&&i+1<=count?1:0),0);document.getElementById('prog').textContent='Odkryto '+n+' z 24 szufladek';document.getElementById('meter').style.width=n/24*100+'%';const earned=letters.filter(x=>done(x.day)&&x.day<=count);document.getElementById('letters-count').textContent=earned.length+'/6 liter';const strip=document.getElementById('letter-strip');strip.innerHTML='';letters.forEach(({day,letter})=>{const c=document.createElement('div');const found=done(day)&&day<=count;c.className='letter-chip'+(found?' found':'');c.innerHTML='<small>'+day+' XII</small><span>'+(found?letter:'·')+'</span>';c.setAttribute('aria-label',found?'Litera '+letter+' z dnia '+day:'Nieodkryta litera z dnia '+day);strip.append(c)})}
 function mark(d,value){if(!done(d))opened[d]=value;save();paint()}
 function openDay(d,li,b){if(busy||dlg.open)return;count=nowDay();paint();if(state(d)==='locked'){li.classList.remove('shake');void li.offsetWidth;li.classList.add('shake');toast('Tę szufladkę otworzymy '+d+' grudnia.');return}
- busy=true;last=b;li.classList.add('pulling');setTimeout(()=>{li.classList.remove('pulling');busy=false;if(!done(d))mark(d,'opened');render(d);dlg.showModal();},matchMedia('(prefers-reduced-motion:reduce)').matches?0:240)}
+ busy=true;last=b;li.classList.add('pulling');setTimeout(()=>{li.classList.remove('pulling');busy=false;if(!done(d))mark(d,'opened');render(d);dlg.showModal();window.AdwentStats?.open(d);},matchMedia('(prefers-reduced-motion:reduce)').matches?0:240)}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function action(text,fn,secondary=false){const b=el('button','action'+(secondary?' secondary':''),text);b.type='button';b.onclick=fn;return b}
 function link(href,text){const a=el('a','action',text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
-function success(d,paper,letter){mark(d,'done');const root=paper.querySelector('.activity');if(root)root.replaceChildren();const pane=root||paper;pane.append(el('div','success-banner',letter?'Zagadka rozwiązana! Twoja litera:':'Brawo! Zadanie ukończone.'));if(letter)pane.append(el('div','success-letter',letter));pane.append(el('p','fine',letter?'Litera została zapisana w Twoim kalendarzu. Wróć w Wigilię z kompletem sześciu liter.':'Postęp został zapisany w Twoim kalendarzu.'));const a=el('div','actions');a.append(action('Zamknij szufladkę',()=>dlg.close()));pane.append(a)}
+function success(d,paper,letter){const first=!done(d);mark(d,'done');if(first)window.AdwentStats?.solved(d);const root=paper.querySelector('.activity');if(root)root.replaceChildren();const pane=root||paper;pane.append(el('div','success-banner',letter?'Zagadka rozwiązana! Twoja litera:':'Brawo! Zadanie ukończone.'));if(letter)pane.append(el('div','success-letter',letter));pane.append(el('p','fine',letter?'Litera została zapisana w Twoim kalendarzu. Wróć w Wigilię z kompletem sześciu liter.':'Postęp został zapisany w Twoim kalendarzu.'));const a=el('div','actions');a.append(action('Zamknij szufladkę',()=>dlg.close()));pane.append(a)}
 function render(d){
  const c=days[d-1];body.replaceChildren();const paper=el('article','paper');const kind={story:'Ciekawostka',photo:'Z archiwum',link:'Familock online',puzzle:'Wyzwanie',prize:'Niespodzianka',final:'Finał'};paper.append(el('p','kicker',d+' grudnia · '+kind[c.type]));const h=el('h2','',c.title);h.id='dialog-title';paper.append(h,el('p','',c.text));body.append(paper);
  if(c.type==='photo'){const f=el('figure');const im=el('img');im.src=c.image;im.alt=c.alt;f.append(im,el('figcaption','',c.alt));paper.append(f)}
@@ -78,7 +78,7 @@ function entryForm(d,c,root){
 }
 function linkPlain(href,txt){const a=el('a','',txt);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});dlg.addEventListener('close',()=>{body.replaceChildren();last?.focus()});
-count=nowDay();build();
+count=nowDay();build();window.AdwentStats?.view();
 if(window.AdwentTransfer){
  const merge=window.AdwentTransfer.merge;
  function currentProgress(){
