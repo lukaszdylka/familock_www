@@ -97,18 +97,32 @@
   // Na stronie Starzika istnieje już własny reservation_view. booking_view
   // zostawiamy wyłącznie na stronie głównej, aby nie mnożyć tych samych sygnałów.
   var reservation = window.location.pathname === '/' ? document.getElementById('rezerwacja') : null;
+  var reservationVisible = false;
+  var reservationObserver = null;
+
+  function maybeSendBookingView() {
+    if (!reservationVisible || bookingViewSent) return;
+    if (sendAnalytics('booking_view', { booking_method: 'lockme_widget' })) {
+      bookingViewSent = true;
+      if (reservationObserver) reservationObserver.disconnect();
+    }
+  }
+
   if (reservation && 'IntersectionObserver' in window) {
-    var reservationObserver = new IntersectionObserver(function (entries) {
+    reservationObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!bookingViewSent && entry.isIntersecting && entry.intersectionRatio >= 0.35) {
-          if (sendAnalytics('booking_view', { booking_method: 'lockme_widget' })) {
-            bookingViewSent = true;
-            reservationObserver.disconnect();
-          }
-        }
+        reservationVisible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+        maybeSendBookingView();
       });
-    }, { threshold: [0.35] });
+    }, { threshold: [0, 0.35] });
     reservationObserver.observe(reservation);
+    // Consent may be granted while the booking section remains visible.
+    ['cookie-accept-all', 'cookie-save'].forEach(function (id) {
+      var button = document.getElementById(id);
+      if (button) button.addEventListener('click', function () {
+        setTimeout(maybeSendBookingView, 0);
+      });
+    });
   }
 
   var formOk = document.getElementById('form-ok');
