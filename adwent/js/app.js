@@ -29,16 +29,16 @@ const drawerLabelCenters={
 function labelPlacement(n){
  const [px,py,rotation]=drawerFaces[n],[x,y,tilt]=drawerLabelCenters[n];
  const a=rotation*Math.PI/180,dx=x-px,dy=y-py;
- return [(110+dx*Math.cos(a)-dy*Math.sin(a))/220*100,(33+dx*Math.sin(a)+dy*Math.cos(a))/126*100,rotation+tilt];
+ return [110+dx*Math.cos(a)-dy*Math.sin(a),33+dx*Math.sin(a)+dy*Math.cos(a),rotation+tilt];
 }
 const drawerOrder=[1,6,3,10,5,2,13,8,9,14,7,4,3,10,1,6,13,8,5,2,7,4,9,14];
 // Stała kolejność wizualna szuflad; zawartość, daty i postęp pozostają przypisane do numeru dnia.
 const dayOrder=[17,3,14,9,6,22,1,19,12,8,24,4,20,15,10,23,2,18,5,13,16,7,21,11];
 function build(){
  grid.innerHTML='';for(let i=0;i<dayOrder.length;i++){const d=dayOrder[i],n=drawerOrder[i],[px,py,rotation]=drawerFaces[n],li=document.createElement('li');li.className='slot';li.dataset.day=d;
- const b=document.createElement('button');b.type='button';b.className='front';const [nx,ny,nr]=labelPlacement(n);b.style.setProperty('--nx',nx.toFixed(3)+'%');b.style.setProperty('--ny',ny.toFixed(3)+'%');b.style.setProperty('--nr',nr.toFixed(2)+'deg');b.style.setProperty('--b',(1.04+(i%3)*.012).toFixed(2));
+ const b=document.createElement('button');b.type='button';b.className='front';const [nx,ny,nr]=labelPlacement(n);b.style.setProperty('--b',(1.04+(i%3)*.012).toFixed(2));
  const asset='assets/drawers/f'+String(n).padStart(2,'0')+'.webp';
- b.innerHTML='<svg class="face" viewBox="0 0 220 126" preserveAspectRatio="none" aria-hidden="true" focusable="false"><image href="'+asset+'" x="0" y="0" width="249" height="171" preserveAspectRatio="none" transform="translate(110 33) rotate('+rotation+') translate('+(-px)+' '+(-py)+')"/></svg><span class="num">'+d+'</span><span class="seal" aria-hidden="true">✓</span>';b.onclick=()=>openDay(d,li,b);li.append(b);grid.append(li)}
+ b.innerHTML='<svg class="face" viewBox="0 0 220 126" preserveAspectRatio="none" aria-hidden="true" focusable="false"><image href="'+asset+'" x="0" y="0" width="249" height="171" preserveAspectRatio="none" transform="translate(110 33) rotate('+rotation+') translate('+(-px)+' '+(-py)+')"/><defs><linearGradient id="num-brass-'+d+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ead3a9"/><stop offset="1" stop-color="#bd9b68"/></linearGradient></defs><text class="num" x="'+nx.toFixed(2)+'" y="'+ny.toFixed(2)+'" transform="rotate('+nr.toFixed(2)+' '+nx.toFixed(2)+' '+ny.toFixed(2)+')" fill="url(#num-brass-'+d+')">'+d+'</text></svg><span class="seal" aria-hidden="true">✓</span>';b.onclick=()=>openDay(d,li,b);li.append(b);grid.append(li)}
  paint();
 }
 function paint(){A('.slot',grid).forEach(li=>{const d=+li.dataset.day,s=state(d);li.dataset.state=s;const b=li.querySelector('button');b.setAttribute('aria-label','Szufladka '+d+', '+label[s]);b.setAttribute('aria-disabled',String(s==='locked'))});progress()}
