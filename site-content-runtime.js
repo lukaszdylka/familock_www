@@ -49,19 +49,26 @@
     if(badge&&statusText)text(badge,statusText);
   }
 
-  function applyHomepagePrices(overrides){
+  // Explicit late prices take precedence. The surcharge remains a fallback for
+  // older content-manager records that only supplied a generic extra charge.
+  function getStarzikPricing(overrides){
     const weekday=byPath(overrides,'prices.starzik.weekday')||{};
     const weekend=byPath(overrides,'prices.starzik.weekend')||{};
     const surcharge=Number(byPath(overrides,'prices.starzik.lateNightSurcharge'))||0;
     const weekdayLate=byPath(overrides,'prices.starzik.weekdayLate')||{};
     const weekendLate=byPath(overrides,'prices.starzik.weekendLate')||{};
-    const ids=['2','3','4','5'];
     const tiers={
       'weekday-standard':{prices:weekday,extra:0},
       'weekday-late':{prices:weekday,extra:surcharge,overrides:weekdayLate},
       'weekend-standard':{prices:weekend,extra:0},
       'weekend-late':{prices:weekend,extra:surcharge,overrides:weekendLate}
     };
+    return {weekday,tiers};
+  }
+
+  function applyHomepagePrices(overrides){
+    const ids=['2','3','4','5'];
+    const {tiers}=getStarzikPricing(overrides);
     Object.entries(tiers).forEach(([tier,cfg])=>{
       ids.forEach(id=>{
         if(!Object.prototype.hasOwnProperty.call(cfg.prices,id))return;
@@ -75,17 +82,7 @@
 
   function applyPricePage(overrides){
     const ids=['2','3','4','5'];
-    const weekday=byPath(overrides,'prices.starzik.weekday')||{};
-    const weekend=byPath(overrides,'prices.starzik.weekend')||{};
-    const surcharge=Number(byPath(overrides,'prices.starzik.lateNightSurcharge'))||0;
-    const weekdayLate=byPath(overrides,'prices.starzik.weekdayLate')||{};
-    const weekendLate=byPath(overrides,'prices.starzik.weekendLate')||{};
-    const tiers={
-      'weekday-standard':{prices:weekday,extra:0},
-      'weekday-late':{prices:weekday,extra:surcharge,overrides:weekdayLate},
-      'weekend-standard':{prices:weekend,extra:0},
-      'weekend-late':{prices:weekend,extra:surcharge,overrides:weekendLate}
-    };
+    const {weekday,tiers}=getStarzikPricing(overrides);
     let found=false;
     Object.entries(tiers).forEach(([tier,cfg])=>{
       ids.forEach(id=>{
