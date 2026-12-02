@@ -96,7 +96,7 @@
       },
       "2": {
         "question": "Ile osób może zagrać w Starzika?",
-        "answer": "Standardowo od 2 do 4 osób. Piąta osoba może dołączyć na wyraźne życzenie grupy."
+        "answer": "Standardowo w Starziku gra od 2 do 5 osób."
       },
       "3": {
         "question": "Od jakiego wieku można zagrać?",
@@ -195,7 +195,7 @@
         "szpilplacText": "Śląski plac z krótkimi grami słownymi i logicznymi. Możesz grać bez logowania albo założyć konto, aby zapisywać wyniki, osiągnięcia i miejsce w rankingu.",
         "gamesText": "Kopalnia, skoki po familoku, automat i klasyczny Pong. Klikasz i od razu grasz.",
         "theszpilText": "Krótka gra point&click, która wprowadza w klimat kamienicy, ale nie zdradza fabuły pokoju.",
-        "liveText": "Starzik to 90-minutowy fabularny escape room w Świętochłowicach dla 2–5 osób. Piąta osoba może dołączyć po wcześniejszym uzgodnieniu."
+        "liveText": "Starzik to 90-minutowy fabularny escape room w Świętochłowicach dla 2–5 osób. "
       }
     }
   },
