@@ -3,9 +3,6 @@ const lockMeSocialButton = '<a href="https://lock.me/pl/poland/slaskie/swietochl
 const oldGroupInfo = 'Grupy szkolne i firmowe – <strong style="color:var(--cream)">specjalne warunki.</strong>';
 const newGroupInfo = 'Urodziny, szkoły i małe zespoły – <strong style="color:var(--cream)"><a href="/dla-szkol-i-firm/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">sprawdź zasady dla grup</a>.</strong>';
 
-const oldGroupFaq = '<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-12" onclick="toggleFaq(this)"><span>Czy organizujecie gry dla szkół i firm?</span><span class="faq-ico" aria-hidden="true">+</span></button><div class="faq-a" id="faq-a-12">Tak. Dla grup szkolnych i firmowych możemy ustalić odpowiednią godzinę oraz szczegóły wizyty. Skontaktujcie się z nami przed rezerwacją.</div></div>';
-const newGroupFaq = '<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-12" onclick="toggleFaq(this)"><span>Czy Familock nadaje się na urodziny, wyjście szkolne lub firmowe?</span><span class="faq-ico" aria-hidden="true">+</span></button><div class="faq-a" id="faq-a-12">Tak, jeśli chodzi o małą grupę. Starzik jest przeznaczony standardowo dla 2–5 osób. Przy urodzinach po wcześniejszym uzgodnieniu może zagrać maksymalnie 6 osób. Nie mamy sali urodzinowej, cateringu ani przestrzeni na większe imprezy. W przypadku szkoły zapraszamy np. niewielką grupę uczniów w ramach nagrody, koła zainteresowań lub samorządu. <a href="/dla-szkol-i-firm/">Zobacz szczegóły dla grup i okazji.</a></div></div>';
-
 export default {
   async fetch(request, env) {
     const response = await env.ASSETS.fetch(request);
@@ -17,6 +14,7 @@ export default {
 
     const pathname = new URL(request.url).pathname;
     const isBookingPage = pathname === '/' || pathname === '/starzik' || pathname.startsWith('/starzik/');
+    const useContentRuntime = pathname === '/' || /^\/(?:starzik|cennik|voucher|dla-szkol-i-firm|pierwszy-escape-room|gry-online)(?:\/|$)/.test(pathname);
     const headers = new Headers(response.headers);
     headers.delete('content-length');
     headers.delete('content-encoding');
@@ -27,7 +25,6 @@ export default {
     if (pathname === '/') {
       html = html
         .replace(oldGroupInfo, newGroupInfo)
-        .replace(oldGroupFaq, newGroupFaq)
         .replace('<a href="/dla-szkol-i-firm/">Szkoły i firmy</a>', '<a href="/dla-szkol-i-firm/">Grupy i okazje</a>');
     }
 
@@ -61,7 +58,10 @@ export default {
       })
       .on('body', {
         element(body) {
-          body.append('<script src="/analytics-events.js" defer></script><script src="/site-content-runtime.js?v=3" defer></script>', { html: true });
+          body.append('<script src="/analytics-events.js" defer></script>', { html: true });
+          if (useContentRuntime) {
+            body.append('<script src="/site-content-runtime.js?v=4" defer></script>', { html: true });
+          }
         }
       })
       .transform(normalizedResponse);
