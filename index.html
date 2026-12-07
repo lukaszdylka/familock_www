@@ -544,15 +544,21 @@ footer{background:#080808;border-top:1px solid var(--border);padding:2.5rem 3rem
   .reviews-widget-source strong{font-size:.72rem}
 }
 /* Full-width Frelka teaser; dim only the poster, not the status. */
-#frelka.pokoj-card-frelka{grid-column:1/-1;min-height:0;height:clamp(280px,38vw,460px);aspect-ratio:auto;padding:clamp(1rem,3vw,2.5rem);isolation:isolate;cursor:default;background:#101718;filter:none}
-#frelka .frelka-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.38) saturate(.55);z-index:-2}
-#frelka::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.90),rgba(8,8,8,.25) 48%,transparent 80%);z-index:-1;pointer-events:none}
+#frelka.pokoj-card-frelka{grid-column:1/-1;min-height:0;height:auto;aspect-ratio:1672/941;padding:clamp(1rem,3vw,2.5rem);isolation:isolate;cursor:default;background:#101718;filter:none}
+#frelka .frelka-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:brightness(.85);z-index:-2}
+#frelka::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.78),rgba(8,8,8,.12) 38%,transparent 70%);z-index:-1;pointer-events:none}
 #frelka .pokoj-name{color:var(--gray-light)}
 #frelka .pokoj-line{transform:none;background:var(--border3)}
 #frelka .pokoj-meta{gap:clamp(1rem,4vw,2rem);margin-bottom:1rem}
 #frelka .meta-val{color:var(--gray-light)}
 #frelka .meta-key{color:#aaa2a0}
 #frelka .unavailable-badge{margin:0;color:var(--cream);border-color:var(--border3);background:rgba(13,13,13,.83)}
+@media(max-width:600px){
+#frelka.pokoj-card-frelka{aspect-ratio:auto;min-height:0;padding:0 1.25rem 1.25rem}
+#frelka .frelka-poster{position:relative;inset:auto;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:1672/941;margin:0 -1.25rem .8rem;flex-shrink:0;z-index:0}
+#frelka .pokoj-number{top:1rem;left:1.25rem;z-index:1}
+#frelka::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -634,7 +640,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="pokoje-grid pokoje-grid-teasers" aria-label="Nadchodzące doświadczenia Familock">
     <article class="pokoj-card pokoj-card-featured pokoj-card-frelka reveal" id="frelka" aria-label="Frelka, pokój w przygotowaniu">
-      <img class="frelka-poster" src="img/frelka-teaser.webp" alt="Frelka – zapowiedź nowego pokoju zagadek Familock" width="2000" height="1414" loading="lazy" decoding="async">
+      <img class="frelka-poster" src="img/frelka-marsh-final.webp" alt="Frelka – zapowiedź nowego pokoju zagadek Familock" width="1672" height="941" loading="lazy" decoding="async">
       <div class="pokoj-number" aria-hidden="true">02 / POKÓJ ZAGADEK</div>
       <p class="pokoj-tag">Pokój zagadek · --- osób</p>
       <h3 class="pokoj-name">Frelka</h3>
@@ -653,12 +659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="text-align:center;margin-bottom:3rem">
       <div class="section-eyebrow" style="justify-content:center">Nasze wnętrza i gry</div>
       <h2 class="section-title">Galeria <em>zdjęć</em></h2>
-      <p class="section-intro" style="margin:1.5rem auto 0">Wybierz galerię Starzika lub Tesla Escape BOX. Pokazujemy klimat i detale, ale nie zdradzamy rozwiązań.</p>
-    </div>
-    <div class="galeria-filters reveal" role="group" aria-label="Wybierz galerię">
-      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
-      <button class="filter-btn" type="button" data-filter="starzik" aria-pressed="false">Starzik</button>
-      <button class="filter-btn" type="button" data-filter="tesla" aria-pressed="false">Tesla Escape BOX</button>
+      <p class="section-intro" style="margin:1.5rem auto 0">Zobacz wnętrza Starzika. Pokazujemy klimat i detale, ale nie zdradzamy rozwiązań.</p>
     </div>
     <div class="galeria-grid">
       <figure class="gal-item starzik reveal"><img src="img/starzik/starzik-familock-escape-room-swietochlowice-01-400.webp" srcset="img/starzik/starzik-familock-escape-room-swietochlowice-01-400.webp 400w, img/starzik/starzik-familock-escape-room-swietochlowice-01-800.webp 800w, img/starzik/starzik-familock-escape-room-swietochlowice-01.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Tabliczka Do Starzika w pokoju zagadek Familock w Świętochłowicach" loading="lazy" decoding="async" /></figure>
@@ -669,14 +670,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <figure class="gal-item starzik reveal" style="transition-delay:.1s"><img src="img/starzik/starzik-familock-escape-room-swietochlowice-06-400.webp" srcset="img/starzik/starzik-familock-escape-room-swietochlowice-06-400.webp 400w, img/starzik/starzik-familock-escape-room-swietochlowice-06-800.webp 800w, img/starzik/starzik-familock-escape-room-swietochlowice-06.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Stara kłódka na drewnianych drzwiach w pokoju Starzik" loading="lazy" decoding="async" /></figure>
       <figure class="gal-item starzik reveal"><img src="img/starzik/starzik-familock-escape-room-swietochlowice-07-400.webp" srcset="img/starzik/starzik-familock-escape-room-swietochlowice-07-400.webp 400w, img/starzik/starzik-familock-escape-room-swietochlowice-07-800.webp 800w, img/starzik/starzik-familock-escape-room-swietochlowice-07.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Metalowy zawór jako detal industrialnej scenografii Starzika" loading="lazy" decoding="async" /></figure>
       <figure class="gal-item starzik reveal" style="transition-delay:.05s"><img src="img/starzik/starzik-familock-escape-room-swietochlowice-08-400.webp" srcset="img/starzik/starzik-familock-escape-room-swietochlowice-08-400.webp 400w, img/starzik/starzik-familock-escape-room-swietochlowice-08-800.webp 800w, img/starzik/starzik-familock-escape-room-swietochlowice-08.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Stara aparatura elektryczna w scenografii escape roomu Starzik" loading="lazy" decoding="async" /></figure>
-      <figure class="gal-item tesla reveal"><img src="img/tesla/escape-box-tesla-familock-swietochlowice-05-400.webp" srcset="img/tesla/escape-box-tesla-familock-swietochlowice-05-400.webp 400w, img/tesla/escape-box-tesla-familock-swietochlowice-05-800.webp 800w, img/tesla/escape-box-tesla-familock-swietochlowice-05.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Panel z podpisem N. Tesla w grze Tesla Escape Box Familock" loading="lazy" decoding="async" /></figure>
-      <figure class="gal-item tesla reveal" style="transition-delay:.05s"><img src="img/tesla/escape-box-tesla-familock-swietochlowice-08-400.webp" srcset="img/tesla/escape-box-tesla-familock-swietochlowice-08-400.webp 400w, img/tesla/escape-box-tesla-familock-swietochlowice-08-800.webp 800w, img/tesla/escape-box-tesla-familock-swietochlowice-08.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Tajemnicze drewniane pudełko w scenografii Tesla Escape Box" loading="lazy" decoding="async" /></figure>
-      <figure class="gal-item tesla reveal" style="transition-delay:.1s"><img src="img/tesla/escape-box-tesla-familock-swietochlowice-03-400.webp" srcset="img/tesla/escape-box-tesla-familock-swietochlowice-03-400.webp 400w, img/tesla/escape-box-tesla-familock-swietochlowice-03-800.webp 800w, img/tesla/escape-box-tesla-familock-swietochlowice-03.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Retro panel przełączników w grze Ostatni wynalazek Nikoli Tesli" loading="lazy" decoding="async" /></figure>
-      <figure class="gal-item tesla reveal"><img src="img/tesla/escape-box-tesla-familock-swietochlowice-07-400.webp" srcset="img/tesla/escape-box-tesla-familock-swietochlowice-07-400.webp 400w, img/tesla/escape-box-tesla-familock-swietochlowice-07-800.webp 800w, img/tesla/escape-box-tesla-familock-swietochlowice-07.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Mechaniczna kłódka będąca elementem Tesla Escape Box Familock" loading="lazy" decoding="async" /></figure>
-      <figure class="gal-item tesla reveal" style="transition-delay:.05s"><img src="img/tesla/escape-box-tesla-familock-swietochlowice-01-400.webp" srcset="img/tesla/escape-box-tesla-familock-swietochlowice-01-400.webp 400w, img/tesla/escape-box-tesla-familock-swietochlowice-01-800.webp 800w, img/tesla/escape-box-tesla-familock-swietochlowice-01.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Stare dokumenty i szkice w scenografii Tesla Escape Box" loading="lazy" decoding="async" /></figure>
-      <figure class="gal-item tesla reveal" style="transition-delay:.1s"><img src="img/tesla/escape-box-tesla-familock-swietochlowice-02-500.webp" srcset="img/tesla/escape-box-tesla-familock-swietochlowice-02-500.webp 500w, img/tesla/escape-box-tesla-familock-swietochlowice-02-800.webp 800w, img/tesla/escape-box-tesla-familock-swietochlowice-02.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Miedziana płytka z literami w grze Tesla Escape Box w Świętochłowicach" loading="lazy" decoding="async" /></figure>
-      <figure class="gal-item tesla reveal"><img src="img/tesla/escape-box-tesla-familock-swietochlowice-06-400.webp" srcset="img/tesla/escape-box-tesla-familock-swietochlowice-06-400.webp 400w, img/tesla/escape-box-tesla-familock-swietochlowice-06-800.webp 800w, img/tesla/escape-box-tesla-familock-swietochlowice-06.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Archiwalne fotografie Nikoli Tesli jako część scenografii escape boxu" loading="lazy" decoding="async" /></figure>
-      <figure class="gal-item tesla reveal" style="transition-delay:.05s"><img src="img/tesla/escape-box-tesla-familock-swietochlowice-04-400.webp" srcset="img/tesla/escape-box-tesla-familock-swietochlowice-04-400.webp 400w, img/tesla/escape-box-tesla-familock-swietochlowice-04-800.webp 800w, img/tesla/escape-box-tesla-familock-swietochlowice-04.webp 1600w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1600" height="1068" alt="Przewody i drewniane elementy zagadek Tesla Escape Box Familock" loading="lazy" decoding="async" /></figure>
     </div>
   </div>
 </section>
