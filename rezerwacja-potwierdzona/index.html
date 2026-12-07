@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rezerwacja potwierdzona | Familock</title>
+<title>Rezerwacja przyjęta | Familock</title>
 <meta name="robots" content="noindex,follow">
-<meta name="description" content="Potwierdzenie rezerwacji w Familock Escape Room.">
+<meta name="description" content="Podsumowanie rezerwacji w Familock Escape Room.">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500&display=swap">
 <script>
@@ -55,6 +55,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0d0d0d;color:#f0ecec;font-family:Barlow,Arial,sans-serif;display:grid;place-items:center;padding:24px}.box{width:min(720px,100%);border:1px solid #353030;border-top:3px solid #8b2530;background:#171515;padding:clamp(28px,6vw,54px)}.logo{font-family:'Barlow Condensed',Arial,sans-serif;font-size:1.45rem;font-weight:900;letter-spacing:.04em;text-decoration:none;color:#f0ecec}.logo span{color:#8b2530}.kicker{margin:42px 0 8px;font-family:'Barlow Condensed',Arial,sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#d2606f}h1{font-family:'Barlow Condensed',Arial,sans-serif;font-size:clamp(2.8rem,9vw,5rem);line-height:.9;margin:0 0 18px}p{color:#b0a8a5;line-height:1.75;margin:0 0 14px}.details{margin:28px 0;border-top:1px solid #353030}.row{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #353030}.label{font-family:'Barlow Condensed',Arial,sans-serif;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8f8583}.value{color:#f0ecec}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;text-decoration:none;border:1px solid #4a4244;color:#f0ecec;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}.btn.primary{background:#8b2530;border-color:#8b2530}@media(max-width:560px){.row{grid-template-columns:1fr;gap:2px}.box{padding:28px 22px}}
+.confirmation-note{margin:20px 0 0;padding:16px 18px;border:1px solid #66333b;border-left:3px solid #d2606f;background:#21191a}.confirmation-note h2{font-family:"Barlow Condensed",Arial,sans-serif;font-size:1.35rem;line-height:1.2;color:#f0ecec;margin:0 0 8px}.confirmation-note p{color:#e1d6d4;line-height:1.5;margin:0 0 8px}.confirmation-note p:last-child{margin:0;color:#b0a8a5;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -67,7 +68,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="logo" href="/">FAMI<span>LOCK</span></a>
 <div class="kicker">Rezerwacja przyjęta</div>
 <h1>Do zobaczenia w Familocku</h1>
-<p>Rezerwacja została zakończona. Potwierdzenie i szczegóły rezerwacji znajdziesz również w wiadomości wysłanej przez LockMe.</p>
+<p>Dziękujemy za rezerwację! Pozostał jeszcze jeden krok.</p>
+<aside class="confirmation-note" aria-labelledby="confirmation-heading">
+  <h2 id="confirmation-heading">Sprawdź pocztę i potwierdź rezerwację</h2>
+  <p>Otwórz wiadomość e-mail od LockMe i kliknij znajdujący się w niej link do potwierdzenia rezerwacji.</p>
+  <p>Nie widzisz wiadomości? Sprawdź również folder Spam lub Oferty.</p>
+</aside>
 <div class="details" id="details" hidden>
   <div class="row" id="date-row" hidden><div class="label">Termin</div><div class="value" id="date-value"></div></div>
   <div class="row" id="price-row" hidden><div class="label">Cena</div><div class="value"><span id="price-value"></span> <span id="currency-value"></span></div></div>
