@@ -547,6 +547,8 @@ footer{background:#080808;border-top:1px solid var(--border);padding:2.5rem 3rem
 #frelka.pokoj-card-frelka{grid-column:1/-1;min-height:0;height:clamp(280px,38vw,460px);aspect-ratio:auto;padding:clamp(1rem,3vw,2.5rem);isolation:isolate;cursor:default;background:#101718;filter:none}
 #frelka .frelka-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.38) saturate(.55);z-index:-2}
 #frelka::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.90),rgba(8,8,8,.25) 48%,transparent 80%);z-index:-1;pointer-events:none}
+#frelka .pokoj-name{color:var(--gray-light)}
+#frelka .pokoj-line{transform:none;background:var(--border3)}
 #frelka .pokoj-meta{gap:clamp(1rem,4vw,2rem);margin-bottom:1rem}
 #frelka .meta-val{color:var(--gray-light)}
 #frelka .meta-key{color:#aaa2a0}
@@ -632,12 +634,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="pokoje-grid pokoje-grid-teasers" aria-label="Nadchodzące doświadczenia Familock">
     <article class="pokoj-card pokoj-card-featured pokoj-card-frelka reveal" id="frelka" aria-label="Frelka, pokój w przygotowaniu">
-      <img class="frelka-poster" src="img/frelka-poster.webp" alt="Frelka – zapowiedź nowego pokoju zagadek Familock" width="2000" height="1414" loading="lazy" decoding="async">
+      <img class="frelka-poster" src="img/frelka-teaser.webp" alt="Frelka – zapowiedź nowego pokoju zagadek Familock" width="2000" height="1414" loading="lazy" decoding="async">
+      <div class="pokoj-number" aria-hidden="true">02 / POKÓJ ZAGADEK</div>
+      <p class="pokoj-tag">Pokój zagadek · --- osób</p>
+      <h3 class="pokoj-name">Frelka</h3>
       <div class="pokoj-meta">
         <div><div class="meta-val">---</div><div class="meta-key">Czas gry</div></div>
         <div><div class="meta-val">---</div><div class="meta-key">Cena</div></div>
         <div><div class="meta-val">---</div><div class="meta-key">Wiek</div></div>
       </div>
+      <div class="pokoj-line"></div>
       <div class="unavailable-badge">W przygotowaniu</div>
     </article>
   </div>
