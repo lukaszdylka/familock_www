@@ -72,11 +72,15 @@ window.gtag('js', new Date());
   var q = function () { q.q.push(arguments); };
   q.q = [];
   w.oaiq = q;
-  var js = d.createElement(s);
-  js.async = true;
-  js.src = u;
-  var first = d.getElementsByTagName(s)[0];
-  first.parentNode.insertBefore(js, first);
+  w.familockLoadOpenAiPixel = function () {
+    if (w.familockOpenAiPixelLoaded) return;
+    w.familockOpenAiPixelLoaded = true;
+    var js = d.createElement(s);
+    js.async = true;
+    js.src = u;
+    var first = d.getElementsByTagName(s)[0];
+    first.parentNode.insertBefore(js, first);
+  };
 })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
 oaiq("consent", false);
 oaiq("init", { pixelId: "GteFZqEZmoygVMNge5XJkH" });
@@ -1505,8 +1509,8 @@ document.addEventListener('keydown', function(e) {
 (function() {
   'use strict';
 
-  var STORAGE_KEY = 'familock_cookie_consent_v6';
-  var CONSENT_VERSION = 6;
+  var STORAGE_KEY = 'familock_cookie_consent_v7';
+  var CONSENT_VERSION = 7;
   var CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
   var GA_MEASUREMENT_ID = 'G-LY7D7XH1K3';
   var GOOGLE_ADS_ID = 'AW-18392650191';
@@ -1637,6 +1641,7 @@ document.addEventListener('keydown', function(e) {
     // OpenAI Ads Measurement Pixel korzysta z tej samej zgody reklamowej.
     if (typeof window.oaiq === 'function') {
       window.oaiq('consent', !!enabled);
+      if (enabled && window.familockLoadOpenAiPixel) window.familockLoadOpenAiPixel();
       if (enabled && !openAiPageViewedSent) {
         window.oaiq('measure', 'page_viewed', { type: 'contents' });
         openAiPageViewedSent = true;
