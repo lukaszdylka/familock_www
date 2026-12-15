@@ -31,5 +31,5 @@ jobs:
           test -f gry-online/index.html
           grep -q 'href="/gry-online/"' index.html
           ! grep -q 'id="theszpil"' index.html
-          grep -q 'od 100 zł' index.html
+          grep -q 'od 250 zł' index.html
           grep -q 'Stefa &amp; Józek' cennik/index.html
