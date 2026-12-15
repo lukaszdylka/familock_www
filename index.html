@@ -348,6 +348,12 @@ section{padding:5.5rem 3rem}
 .review-quote-text{position:relative;font-family:var(--fs);font-style:italic;font-size:.93rem;line-height:1.75;color:var(--cream);margin-bottom:1.1rem}
 .review-quote-author{margin-top:auto;font-family:var(--fd);font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--cream2)}
 .review-quote-source{font-size:.66rem;color:var(--muted);margin-top:.12rem}
+.review-quote-featured{grid-column:1/-1;min-height:0;border-top:1px solid var(--border2);padding:1.55rem 1.8rem}
+.review-quote-featured .review-quote-text{max-width:950px;margin-top:.7rem}
+.review-featured-heading{position:relative;font-family:var(--fd);font-size:1.08rem;font-weight:800;letter-spacing:.025em;color:var(--cream)}
+.review-featured-meta{position:relative;display:flex;gap:.45rem 1rem;flex-wrap:wrap;font-size:.73rem;color:var(--cream2);margin-top:.4rem}
+.review-featured-label{color:var(--red-glow)}
+@media(max-width:700px){.review-quote-featured{padding:1.25rem}}
 .reviews-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;background:var(--bg3);border-top:1px solid var(--border2);flex-wrap:wrap}
 .reviews-footer-note{font-size:.7rem;color:var(--muted)}
 .reviews-footer-actions{display:flex;gap:.55rem;flex-wrap:wrap}
@@ -783,15 +789,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="review-source-card review-source-google">
             <div class="review-source-name">Google</div>
             <div class="review-source-score"><span>5,0</span><span class="review-stars" aria-label="5 na 5 gwiazdek">★★★★★</span></div>
-            <div class="review-source-count">46 opinii graczy</div>
+            <div class="review-source-count">49 opinii graczy</div>
           </div>
           <div class="review-source-card review-source-lockme">
             <div class="review-source-name">LockMe</div>
             <div class="review-source-score"><span>9,7</span><span class="review-source-label">/ 10</span></div>
-            <div class="review-source-count">31 opinii graczy</div>
+            <div class="review-source-count">34 opinie graczy</div>
           </div>
         </div>
-        <div class="reviews-quotes" aria-label="Wybrane opinie Google">
+        <div class="reviews-quotes" aria-label="Wybrane opinie Google i LockMe">
           <article class="review-quote">
             <div class="review-quote-stars" aria-label="5 na 5 gwiazdek">★★★★★</div>
             <blockquote class="review-quote-text">„Byłam w kilku ESCAPE ROOM, to mój 8 zaliczony pokój i jestem pod mega wrażeniem 😍 świetna zabawa, super zagadki łączące się w ciekawą historię z morałem ❤️ bardzo polecam i czekamy na kolejne pokoje 🥰”</blockquote>
@@ -803,6 +809,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <blockquote class="review-quote-text">„Diament ukryty pośród familoków!! Już od początku bardzo łatwo jest wczuć się w klimat. Wnętrze idealnie oddaje familok z poprzedniego wieku. Zagadki są bardzo logiczne, dopasowane do fabuły, nie za łatwe, nie za trudne, jednym słowem arcydzieło.”</blockquote>
             <div class="review-quote-author">Baranek_389</div>
             <div class="review-quote-source">Opinia w LockMe · wizyta 13.09.2026</div>
+          </article>
+          <article class="review-quote review-quote-featured">
+            <div class="review-featured-heading">W odwiedzinach u staruszka</div>
+            <div class="review-featured-meta"><span>Artur S… · LockMe</span><span class="review-featured-label">Opinia archiwalna, opublikowana 12.12.2026</span></div>
+            <blockquote class="review-quote-text">„Na wstępie duże brawa dla właściciela za to co zrobił i nie poddał się mimo wielu przeciwności losu. […] Pokój dopracowany w każdym szczególe. Wystrój genialny, dbałość o każdy detal. Przestrzeń zagospodarowana perfekcyjnie. Wieloetapowość. […] Mistrz Gry, a zarazem właściciel rewelacyjna osoba, odpowiedni gość na odpowiednim miejscu. Widać u niego wielką pasję i oby ona nie została nigdy zabita przez nieprzychylność losu.”</blockquote>
+            <div class="review-quote-author">Artur S…</div>
+            <div class="review-quote-source">LockMe · średnia pokoju 9,7/10, nie ocena indywidualna autora · <a href="https://lock.me/pl/poland/slaskie/swietochlowice/escape-room/tajemnica-garazu/14685-starzik/reviews#profile_nav" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Zobacz opinie</a></div>
           </article>
         </div>
         <div class="reviews-footer">
