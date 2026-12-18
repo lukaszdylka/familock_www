@@ -3,6 +3,37 @@ const lockMeSocialButton = '<a href="https://lock.me/pl/poland/slaskie/swietochl
 const oldGroupInfo = 'Grupy szkolne i firmowe – <strong style="color:var(--cream)">specjalne warunki.</strong>';
 const newGroupInfo = 'Urodziny, szkoły i małe zespoły – <strong style="color:var(--cream)"><a href="/dla-szkol-i-firm/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">sprawdź zasady dla grup</a>.</strong>';
 
+// Security headers for HTML responses. CSP starts in report-only mode so it
+// cannot block LockMe, analytics, the content manager, maps or Advent QR scanning.
+const reportOnlyCsp = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.google.com https://*.gstatic.com https://widget.lock.me https://bzrcdn.openai.com https://*.supabase.co",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://widget.lock.me",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "frame-src 'self' https://widget.lock.me https://*.lock.me https://www.google.com https://*.googletagmanager.com",
+  "connect-src 'self' https: wss:",
+  "worker-src 'self' blob:",
+  "media-src 'self' blob: https:",
+  "form-action 'self' https:"
+].join('; ');
+
+function secureHtmlHeaders(headers, request) {
+  if (new URL(request.url).protocol === 'https:') {
+    // Start with a short HSTS lifetime; no includeSubDomains or preload.
+    headers.set('Strict-Transport-Security', 'max-age=86400');
+  }
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', 'SAMEORIGIN');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  // Advent uses the device camera for QR codes. Keep it available on this origin.
+  headers.set('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(self)');
+  headers.set('Content-Security-Policy-Report-Only', reportOnlyCsp);
+}
+
 export default {
   async fetch(request, env) {
     const response = await env.ASSETS.fetch(request);
@@ -16,6 +47,7 @@ export default {
     const isBookingPage = pathname === '/' || pathname === '/starzik' || pathname.startsWith('/starzik/');
     const useContentRuntime = pathname === '/' || /^\/(?:starzik|cennik|voucher|dla-szkol-i-firm|pierwszy-escape-room|gry-online)(?:\/|$)/.test(pathname);
     const headers = new Headers(response.headers);
+    secureHtmlHeaders(headers, request);
     headers.delete('content-length');
     headers.delete('content-encoding');
     headers.delete('etag');
