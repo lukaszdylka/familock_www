@@ -23,7 +23,7 @@
     if(!card)return;
     if(hasPath(overrides,`${prefix}.tag`))text(card.querySelector('.pokoj-tag'),byPath(overrides,`${prefix}.tag`));
     if(hasPath(overrides,`${prefix}.description`))text(card.querySelector('.pokoj-desc'),byPath(overrides,`${prefix}.description`));
-    if(hasPath(overrides,`${prefix}.priceText`)){
+    if(id!=='starzik'&&id!=='tesla'&&hasPath(overrides,`${prefix}.priceText`)){
       const price=[...card.querySelectorAll('.pokoj-meta > div')].find(x=>String(x.querySelector('.meta-key')?.textContent||'').trim()==='Cena');
       text(price?.querySelector('.meta-val'),byPath(overrides,`${prefix}.priceText`));
     }
@@ -47,56 +47,6 @@
       badge.classList.toggle('coming-soon-badge',status==='coming_soon');
     }
     if(badge&&statusText)text(badge,statusText);
-  }
-
-  // Explicit late prices take precedence. The surcharge remains a fallback for
-  // older content-manager records that only supplied a generic extra charge.
-  function getStarzikPricing(overrides){
-    const weekday=byPath(overrides,'prices.starzik.weekday')||{};
-    const weekend=byPath(overrides,'prices.starzik.weekend')||{};
-    const surcharge=Number(byPath(overrides,'prices.starzik.lateNightSurcharge'))||0;
-    const weekdayLate=byPath(overrides,'prices.starzik.weekdayLate')||{};
-    const weekendLate=byPath(overrides,'prices.starzik.weekendLate')||{};
-    const tiers={
-      'weekday-standard':{prices:weekday,extra:0},
-      'weekday-late':{prices:weekday,extra:surcharge,overrides:weekdayLate},
-      'weekend-standard':{prices:weekend,extra:0},
-      'weekend-late':{prices:weekend,extra:surcharge,overrides:weekendLate}
-    };
-    return {weekday,tiers};
-  }
-
-  function applyHomepagePrices(overrides){
-    const ids=['2','3','4','5'];
-    const {tiers}=getStarzikPricing(overrides);
-    Object.entries(tiers).forEach(([tier,cfg])=>{
-      ids.forEach(id=>{
-        if(!Object.prototype.hasOwnProperty.call(cfg.prices,id))return;
-        text(document.querySelector(`#tab-starzik [data-price-tier="${tier}"][data-players="${id}"]`),money(Object.prototype.hasOwnProperty.call(cfg.overrides||{},id)?cfg.overrides[id]:(Number(cfg.prices[id])||0)+cfg.extra));
-      });
-    });
-    const tesla=byPath(overrides,'prices.tesla')||{};
-    const teslaRows=[...document.querySelectorAll('#tab-tesla .price-block:first-child .price-row')];
-    ['1','2'].forEach((id,index)=>{if(Object.prototype.hasOwnProperty.call(tesla,id))text(teslaRows[index]?.querySelector('.price-amount'),money(tesla[id]));});
-  }
-
-  function applyPricePage(overrides){
-    const ids=['2','3','4','5'];
-    const {weekday,tiers}=getStarzikPricing(overrides);
-    let found=false;
-    Object.entries(tiers).forEach(([tier,cfg])=>{
-      ids.forEach(id=>{
-        const amount=document.querySelector(`#starzik-prices [data-price-tier="${tier}"][data-players="${id}"]`);if(!amount)return;
-        found=true;
-        if(!Object.prototype.hasOwnProperty.call(cfg.prices,id))return;
-        text(amount,money(Object.prototype.hasOwnProperty.call(cfg.overrides||{},id)?cfg.overrides[id]:(Number(cfg.prices[id])||0)+cfg.extra));
-      });
-    });
-    if(!found)return;
-    if(Object.prototype.hasOwnProperty.call(weekday,'2')){
-      const fact=[...document.querySelectorAll('.facts .fact')].find(x=>/za grupę/i.test(x.textContent||''));
-      if(fact)text(fact.querySelector('strong'),`od ${money(weekday['2'])}`);
-    }
   }
 
   const HOME_PROMO_IDS=['names','tme','workers','senior','theszpil'];
@@ -242,8 +192,10 @@
     setText('#opening-copy',overrides,'home.noticeText');
     setText('#opening-book',overrides,'home.noticeButton');
     ['starzik','frelka','tesla'].forEach(id=>applyRoom(overrides,id));
-    applyHomepagePrices(overrides);
-    applyPricePage(overrides);
+    // The same pricing module is used by the Worker and the browser.
+    import('/site-pricing.mjs').then(({derivePricing,applyPricingDocument})=>{
+      applyPricingDocument(document,derivePricing(payload));
+    }).catch(error=>console.warn('Familock pricing',error));
     applyPromotions(overrides);
     applyFaq(overrides);
     applySubpageContent(overrides);

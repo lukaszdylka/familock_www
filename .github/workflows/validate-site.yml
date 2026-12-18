@@ -22,14 +22,17 @@ jobs:
           cp worker.js /tmp/familock-worker.mjs
           node --check /tmp/familock-worker.mjs
           node --check site-content-runtime.js
+          node --check site-pricing.mjs
       - name: Check managed content JSON
         run: node -e "const x=JSON.parse(require('fs').readFileSync('site-content.json','utf8'));if(x.schemaVersion!==1||!x.baseline||!x.overrides)process.exit(1)"
-      - name: Ensure initial CMS deployment is non-destructive
-        run: node -e "const x=JSON.parse(require('fs').readFileSync('site-content.json','utf8'));if(Object.keys(x.overrides||{}).length)throw new Error('Initial overrides must stay empty')"
+      - name: Validate published price model (including CMS overrides)
+        run: node --input-type=module -e "import fs from 'node:fs'; import { derivePricing } from './site-pricing.mjs'; const model=derivePricing(JSON.parse(fs.readFileSync('site-content.json','utf8'))); if(!model || Object.keys(model.tiers).length!==4) throw Error('Invalid price model');"
+      - name: Regression test price rendering
+        run: node .github/scripts/test-pricing.mjs
       - name: Check pricing and games page
         run: |
           test -f gry-online/index.html
           grep -q 'href="/gry-online/"' index.html
           ! grep -q 'id="theszpil"' index.html
-          grep -q 'od 250 zł' index.html
+          grep -q 'data-managed-price="starzik-min"' index.html
           grep -q 'Stefa &amp; Józek' cennik/index.html
