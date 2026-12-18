@@ -36,6 +36,26 @@ function secureHtmlHeaders(headers, request) {
 
 export default {
   async fetch(request, env) {
+    const incoming = new URL(request.url);
+    const target = new URL(incoming.href);
+    // Canonical hostname: retain the path and all query parameters (UTM/gclid).
+    if (target.hostname === 'www.familock.pl') {
+      target.hostname = 'familock.pl';
+      target.protocol = 'https:';
+      target.port = '';
+    }
+    // Old public legal URLs remain functional with a permanent redirect.
+    if (target.hostname === 'familock.pl') {
+      if (target.pathname === '/regulamin.html') target.pathname = '/regulamin';
+      if (target.pathname === '/polityka.html') target.pathname = '/polityka';
+    }
+    if (target.href !== incoming.href) {
+      const status = request.method === 'GET' || request.method === 'HEAD' ? 301 : 308;
+      return new Response(null, {status, headers: {
+        Location: target.href,
+        'Strict-Transport-Security': 'max-age=86400'
+      }});
+    }
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get('content-type') || '';
 

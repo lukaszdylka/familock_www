@@ -10,14 +10,14 @@
 - [Voucher](https://familock.pl/voucher/): voucher PDF lub personalizowany voucher na sklejce
 - [Grupy i okazje](https://familock.pl/dla-szkol-i-firm/): informacje dla małych grup, szkół, firm i urodzin
 - [Pierwszy escape room](https://familock.pl/pierwszy-escape-room/): informacje dla osób grających po raz pierwszy
-- [Regulamin](https://familock.pl/regulamin.html): zasady udziału w grze
-- [Polityka prywatności](https://familock.pl/polityka.html): informacje o danych, cookies i usługach zewnętrznych
+- [Regulamin](https://familock.pl/regulamin): zasady udziału w grze
+- [Polityka prywatności](https://familock.pl/polityka): informacje o danych, cookies i usługach zewnętrznych
 
 ## Aktualna oferta
 
 ### Starzik
 
-Starzik to fabularny escape room osadzony w klimacie śląskiego familoka. Gra trwa do 90 minut i jest przeznaczona standardowo dla 2–4 osób. Piąta osoba może dołączyć po wcześniejszym uzgodnieniu. Minimalny wiek gracza wynosi 10 lat.
+Starzik to fabularny escape room osadzony w klimacie śląskiego familoka. Gra trwa do 90 minut i jest przeznaczona 2–5 osób. Minimalny wiek gracza wynosi 10 lat.
 
 Rezerwacja odbywa się przez kalendarz na stronie [Starzika](https://familock.pl/starzik/#rezerwacja).
 
